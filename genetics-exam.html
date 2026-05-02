@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان | أسس تربية محاصيل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #2e86c1;
+    --gold: #f39c12;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --light-bg: #f0f4f8;
+    --card-bg: #ffffff;
+    --text: #1a2a3a;
+    --text-light: #5d7a8a;
+    --border: #d0dde8;
+    --shadow: 0 4px 24px rgba(26,58,92,0.10);
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: linear-gradient(135deg, #e8f4fd 0%, #f0f7ff 50%, #e8f0f8 100%);
+    min-height: 100vh;
+    color: var(--text);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(46,134,193,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -100px; left: -100px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(243,156,18,0.10) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* ========= HEADER ========= */
+  .app-header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0d2340 100%);
+    color: white;
+    padding: 0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .header-subtitle {
+    font-size: 0.78rem;
+    opacity: 0.7;
+    font-weight: 300;
+  }
+  .header-badge {
+    background: var(--gold);
+    color: #1a2a0a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ========= PROGRESS BAR ========= */
+  #progress-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    height: 5px;
+    position: relative;
+  }
+  #progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #e67e22);
+    width: 0%;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* ========= SCREENS ========= */
+  .screen {
+    display: none;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 28px 16px 60px;
+    animation: fadeUp 0.45s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========= LOGIN SCREEN ========= */
+  .login-hero {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-top: 16px;
+  }
+  .login-icon {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 2.2rem;
+    box-shadow: 0 8px 30px rgba(46,134,193,0.35);
+  }
+  .login-title {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1.3;
+  }
+  .login-sub {
+    color: var(--text-light);
+    margin-top: 6px;
+    font-size: 0.9rem;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: #f8fbfe;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    direction: rtl;
+  }
+  .form-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(46,134,193,0.15);
+    background: white;
+  }
+
+  .btn {
+    display: block; width: 100%;
+    padding: 14px 24px;
+    border: none; border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #1a5276);
+    color: white;
+    box-shadow: 0 4px 15px rgba(46,134,193,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46,134,193,0.5);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-success {
+    background: linear-gradient(135deg, var(--success), #1e8449);
+    color: white;
+    box-shadow: 0 4px 15px rgba(39,174,96,0.4);
+  }
+  .btn-outline {
+    background: white;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+  }
+  .btn-outline:hover { background: #eaf4fd; }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #e67e22);
+    color: white;
+    box-shadow: 0 4px 15px rgba(243,156,18,0.4);
+  }
+  .btn-sm { padding: 10px 20px; font-size: 0.9rem; width: auto; }
+
+  .info-box {
+    background: linear-gradient(135deg, #eaf4fd, #f0f8ff);
+    border: 1px solid #b8d8f0;
+    border-right: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--primary);
+    line-height: 1.7;
+  }
+
+  /* ========= EXAM SCREEN ========= */
+  .exam-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .page-indicator {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+  .score-live {
+    background: var(--primary);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .questions-page { display: flex; flex-direction: column; gap: 18px; }
+
+  .q-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 20px 20px 16px;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .q-card.answered { border-right: 4px solid var(--accent); }
+  .q-num {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 0.97rem;
+    font-weight: 600;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .options-list { display: flex; flex-direction: column; gap: 9px; }
+  .option-label {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-size: 0.9rem;
+    color: var(--text);
+    user-select: none;
+    background: #fafcff;
+  }
+  .option-label:hover {
+    border-color: var(--accent);
+    background: #eaf4fd;
+  }
+  .option-label input[type="radio"] { display: none; }
+  .option-label.selected {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, #d6eaf8, #eaf4fd);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .option-dot {
+    width: 18px; height: 18px;
+    border: 2px solid #b0c4d4;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all 0.18s;
+    display: flex; align-items: center; justify-content: center;
+    background: white;
+  }
+  .option-label.selected .option-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .option-label.selected .option-dot::after {
+    content: '';
+    width: 7px; height: 7px;
+    background: white;
+    border-radius: 50%;
+  }
+  .option-letter {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-light);
+    width: 20px;
+    flex-shrink: 0;
+  }
+  .option-label.selected .option-letter { color: var(--primary); }
+
+  /* ========= NAV BUTTONS ========= */
+  .nav-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nav-buttons .btn { width: auto; flex: 1; min-width: 120px; }
+
+  /* ========= UNANSWERED WARNING ========= */
+  .warning-box {
+    background: #fef9e7;
+    border: 1px solid #f9c74f;
+    border-right: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    color: #6d4c00;
+    margin-top: 16px;
+    display: none;
+  }
+
+  /* ========= RESULT SCREEN ========= */
+  .result-hero {
+    text-align: center;
+    padding: 32px 20px 24px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--gold), var(--accent), var(--success));
+  }
+  .result-emoji { font-size: 3.5rem; margin-bottom: 12px; }
+  .result-score-text {
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .result-score-text span { color: var(--accent); }
+  .result-label { font-size: 1rem; color: var(--text-light); margin-top: 6px; }
+  .result-grade-badge {
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: 14px;
+  }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .stat-num {
+    font-size: 1.6rem;
+    font-weight: 900;
+    display: block;
+  }
+  .stat-num.correct { color: var(--success); }
+  .stat-num.wrong { color: var(--danger); }
+  .stat-num.skipped { color: var(--gold); }
+  .stat-label { font-size: 0.75rem; color: var(--text-light); font-weight: 600; }
+
+  /* ========= REVIEW ========= */
+  .review-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-right: 4px;
+    border-right: 4px solid var(--gold);
+    padding-right: 12px;
+  }
+  .review-cards { display: flex; flex-direction: column; gap: 16px; }
+  .review-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+  .review-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #f5f8fc;
+    border-bottom: 1px solid var(--border);
+  }
+  .review-status-icon {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+  .review-status-icon.correct { background: #d5f5e3; color: var(--success); }
+  .review-status-icon.wrong   { background: #fde8e8; color: var(--danger); }
+  .review-status-icon.skipped { background: #fef9e7; color: var(--gold); }
+  .review-q-num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-light);
+  }
+  .review-card-body { padding: 14px 16px; }
+  .review-q-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  .review-answers { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .review-answer-item {
+    font-size: 0.83rem;
+    padding: 6px 10px;
+    border-radius: 7px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .review-answer-item.correct-answer {
+    background: #eafaf1;
+    color: #1e6b41;
+    border: 1px solid #a9dfbf;
+  }
+  .review-answer-item.wrong-answer {
+    background: #fdecea;
+    color: #922b21;
+    border: 1px solid #f5b7b1;
+    text-decoration: line-through;
+  }
+  .review-answer-item.skipped-answer {
+    background: #fef9e7;
+    color: #7d6608;
+    border: 1px solid #fdebd0;
+  }
+  .review-explanation {
+    background: #f0f4f8;
+    border-right: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+  .review-explanation strong { color: var(--primary); }
+
+  /* ========= MISC ========= */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+  .text-center { text-align: center; }
+  .mt-16 { margin-top: 16px; }
+  .unanswered-dots {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+  }
+  .q-dot {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .q-dot.done { background: #d6eaf8; color: var(--primary); }
+  .q-dot.empty { background: #fde8e8; color: var(--danger); }
+
+  @media (max-width: 480px) {
+    .screen { padding: 20px 12px 50px; }
+    .result-stats { grid-template-columns: repeat(3,1fr); }
+    .header-inner { padding: 12px 16px; }
+    .result-score-text { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="app-header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">🌱 أسس تربية محاصيل</div>
+      <div class="header-subtitle">امتحان تفاعلي — 70 سؤال</div>
+    </div>
+    <div class="header-badge" id="header-badge">تسجيل الدخول</div>
+  </div>
+  <div id="progress-bar-wrap" style="display:none">
+    <div id="progress-bar"></div>
+  </div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<div class="screen active" id="screen-login">
+  <div class="login-hero">
+    <div class="login-icon">🌾</div>
+    <div class="login-title">امتحان الوراثة وتربية النبات</div>
+    <div class="login-sub">أدخل بياناتك للبدء · 70 سؤال اختيار من متعدد</div>
+  </div>
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label">الاسم كاملاً</label>
+      <input class="form-input" type="text" id="inp-name" placeholder="اكتب اسمك هنا..." autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label class="form-label">رقم الهاتف</label>
+      <input class="form-input" type="tel" id="inp-phone" placeholder="01xxxxxxxxx" autocomplete="off">
+    </div>
+    <button class="btn btn-primary" onclick="startExam()">دخول وابدأ الامتحان ←</button>
+    <div class="info-box">
+      ⏱️ يمكنك التنقل بين الصفحات ومراجعة إجاباتك قبل الإنهاء<br>
+      📋 كل صفحة تحتوي على 10 أسئلة · 7 صفحات إجمالاً
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXAM ===== -->
+<div class="screen" id="screen-exam">
+  <div class="exam-meta">
+    <div class="page-indicator" id="page-indicator">الصفحة 1 من 7</div>
+    <div class="score-live" id="answered-count">أجبت على 0 من 70</div>
+  </div>
+  <div class="questions-page" id="questions-container"></div>
+  <div class="warning-box" id="warning-box"></div>
+  <div class="nav-buttons">
+    <button class="btn btn-outline" id="btn-prev" onclick="prevPage()" style="display:none">← السابق</button>
+    <button class="btn btn-primary" id="btn-next" onclick="nextPage()">التالي ←</button>
+    <button class="btn btn-gold" id="btn-finish" onclick="finishExam()" style="display:none">إنهاء الامتحان ✔</button>
+  </div>
+</div>
+
+<!-- ===== RESULT ===== -->
+<div class="screen" id="screen-result">
+  <div class="result-hero">
+    <div class="result-emoji" id="result-emoji">🎉</div>
+    <div class="result-score-text" id="result-score-text"></div>
+    <div class="result-label">من أصل 70 سؤال</div>
+    <div class="result-grade-badge" id="result-grade-badge"></div>
+  </div>
+  <div class="result-stats">
+    <div class="stat-box">
+      <span class="stat-num correct" id="stat-correct">0</span>
+      <span class="stat-label">إجابات صحيحة</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num wrong" id="stat-wrong">0</span>
+      <span class="stat-label">إجابات خاطئة</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num skipped" id="stat-skipped">0</span>
+      <span class="stat-label">لم يُجب عليها</span>
+    </div>
+  </div>
+  <div class="text-center mt-16">
+    <button class="btn btn-outline btn-sm" onclick="retakeExam()" style="display:inline-block;width:auto;padding:10px 28px;">🔄 إعادة الامتحان</button>
+  </div>
+  <div class="divider"></div>
+  <div class="review-title">📋 مراجعة تفصيلية للإجابات</div>
+  <div class="review-cards" id="review-container"></div>
+</div>
+
+<script>
+// ================================================
+// QUESTIONS DATA — 70 Questions from PDF
+// ================================================
+const questions = [
+  // ===== الجزء الأول: بيولوجيا التزهير والتلقيح (1-15) =====
+  {
+    q: "في نباتات القمح والشعير، أي الظواهر التالية هي المسؤولة عن سيادة التلقيح الذاتي؟",
+    opts: ["ظاهرة الـ Cleistogamy", "ظاهرة الـ Dichogamy", "العقم الذكري", "بروز المياسم خارج الزهرة"],
+    ans: 0,
+    exp: "ظاهرة Cleistogamy تعني أن التلقيح يتم والزهرة لا تزال مقفلة تماماً[span_0](start_span)[span_0](end_span)."
+  },
+  {
+    q: "اندماج نواتين الكيس الجنيني مع نواة ذكرية ينتج عنه نسيج الاندوسبيرم الذي يكون؟",
+    opts: ["أحادي المجموعة (N)", "ثنائي المجموعة (2N)", "ثلاثي المجموعة (3N)", "رباعي المجموعة (4N)"],
+    ans: 2,
+    exp: "الاندوسبيرم ينتج من اندماج (2 نواتين كيس جنيني + 1 نواة ذكرية) فيكون 3N[span_1](start_span)[span_1](end_span)."
+  },
+  {
+    q: "تعتبر محاصيل 'السبانخ والنخيل' محاصيل خلطية الإخصاب إجبارياً بسبب؟",
+    opts: ["Monoecious" , "Dieocious" , "Self-incompatibility" , "Dichogamy"],
+    ans: 1,
+    exp: "ثنائية المسكن تعن (Dieocious) ي وجود نبات ذكر ونبات أنثى مستقل، فلا بد من انتقال اللقاح بينهما خلطياً[span_2](start_span)[span_2](end_span)."
+  },
+  {
+    q: "وجود 'الأنبوبة السدائية' التي تحيط بالمتاع في القطن يؤدي إلى؟",
+    opts: ["منع التلقيح تماماً", "تشجيع التلقيح الذاتي", "جذب الحشرات للخلط", "العقم الوراثي"],
+    ans: 1,
+    exp: "في القطن، المتوك متصلة بخيوطها وتكون أنبوبة يمر من خلالها المتاع فيحدث التلقيح الذاتي[span_3](start_span)[span_3](end_span)."
+  },
+  {
+    q: "ظاهرة الـ Dichogamy  تهدف أساساً إلى؟",
+    opts: ["زيادة الانعزالات", "تشجيع التلقيح الخلطي", "تثبيت الصفات الوراثية", "تقليل نسبة الهجن"],
+    ans: 1,
+    exp: "عندما ينضج المتك قبل الميسم (أو العكس)، يضطر النبات لاستقبال لقاح من نبات آخر[span_4](start_span)[span_4](end_span)."
+  },
+
+  // ===== الجزء الثاني: التلقيح الصناعي والخصي (16-25) =====
+  {
+    q: "لماذا نستخدم 'أكياس الجلايسين' بعد عملية التلقيح اليدوي؟",
+    opts: ["لحماية الزهرة من الشمس", "لمنع وصول حبوب لقاح غريبة غيرة مرغوبة", "لتنشيط المبيض", "لزيادة حجم البذور"],
+    ans: 1,
+    exp: "عملية التكبيس (Bagging) ضرورية لضمان عدم حدوث تلقيح خلطي عشوائي بعد العملية[span_5](start_span)[span_5](end_span)."
+  },
+  {
+    q: "في محاصيل الأرز، ما هي أفضل وسيلة لعمل 'خصي جماعي'؟",
+    opts: ["استخدام الملقاط", "الكحول الإيثيلي 75%", "الماء الساخن (45-48م)", "التطويش اليدوي"],
+    ans: 2,
+    exp: "نقع نباتات الأرز في ماء ساخن لمدة 10 دقائق يقتل اللقاح دون إيذاء البويضات[span_6](start_span)[span_6](end_span)."
+  },
+  {
+    q: "لضمان نجاح الهجين، يفضل أن يكون 'النبات الأم' حاملاً لصفة؟",
+    opts: ["سائدة", "متنحية", "مرتبطة بالجنس", "طافرة"],
+    ans: 1,
+    exp: "يفضل أن تكون الأم متنحية لسهولة تمييز النباتات الهجينة (التي ستظهر عليها الصفة السائدة للأب)[span_7](start_span)[span_7](end_span)."
+  },
+
+  // ===== الجزء الثالث: مسائل قوة الهجين والتدهور (26-40) =====
+  // فكرة 1: حساب قوة الهجين وتدهور التربية الداخلية (مسألتان بأرقام جديدة)
+  {
+    q: "مسألة (1): إذا كان متوسط إنتاج الأب الأول 100 كجم، والأب الثاني 120 كجم، والجيل الأول (F1) هو 150 كجم، احسب قوة الهجين بالنسبة لمتوسط الأبوين؟",
+    opts: ["27.2%", "36.3%", "15.5%", "45.0%"],
+    ans: 1,
+    exp: "متوسط الأبوين = (100+120)/2 = 110. قوة الهجين = (150-110)/110 * 100 = 36.3%[span_8](start_span)[span_8](end_span)."
+  },
+  {
+    q: "مسألة (2): إذا كان متوسط الجيل الأول 180 كجم، والجيل الثاني الناتج من التلقيح الذاتي 140 كجم، ما هي نسبة تدهور التربية الداخلية (D.I)؟",
+    opts: ["28.5%", "22.2%", "15.0%", "33.1%"],
+    ans: 1,
+    exp: "التدهور = (F1 - F2) / F1 * 100 = (180-140)/180 * 100 = 22.2%[span_9](start_span)[span_9](end_span)."
+  },
+  {
+    q: "أي من العبارات التالية تصف العلاقة بين قوة الهجين وتدهور التربية الداخلية؟",
+    opts: ["علاقة طردية", "علاقة عكسية", "لا توجد علاقة", "كلاهما يزيد من الأصالة الوراثية"],
+    ans: 1,
+    exp: "كلما زادت قوة الهجين (Heterosis) في الجيل الأول، زاد التدهور (Depression) عند الانعزال في الأجيال التالية[span_10](start_span)[span_10](end_span)."
+  },
+
+  // فكرة 2: التنبؤ بمحصول الهجن الزوجية (مسألتان)
+  {
+    q: "مسألة (3): إذا كان لدينا الهجن الفردية (أ×ج=40)، (أ×د=45)، (ب×ج=35)، (ب×د=50). ما هو المحصول المتوقع للهجين الزوجي (أ×ب) × (ج×د)؟",
+    opts: ["40.5", "42.5", "45.0", "38.5"],
+    ans: 1,
+    exp: "التنبؤ = مجموع الهجن غير الأبوية / 4 = (40+45+35+50) / 4 = 170 / 4 = 42.5[span_11](start_span)[span_11](end_span)."
+  },
+  {
+    q: "مسألة (4): لدينا سلالات (1، 2، 3، 4). محاصيل الهجن: (1×3=60)، (1×4=65)، (2×3=55)، (2×4=70). تنبأ بمحصول الهجين (1×2) × (3×4)؟",
+    opts: ["62.5", "65.0", "60.0", "70.5"],
+    ans: 0,
+    exp: "التنبؤ = (60+65+55+70) / 4 = 250 / 4 = 62.5[span_12](start_span)[span_12](end_span)."
+  },
+
+  // ===== الجزء الرابع: الاتزان الوراثي (هاردي واينبرج) (41-55) =====
+  // فكرة 3: التكرار الجيني (مسألتان)
+  {
+    q: "مسألة (5): في عشيرة مكونة من 1000 فرد، وجد أن عدد الأفراد المتنحية (aa) هو 160 فرد. احسب تكرار الحليل المتنحي (q)؟",
+    opts: ["0.16", "0.4", "0.6", "0.8"],
+    ans: 1,
+    exp: "تكرار aa هو q^2 = 160/1000 = 0.16. إذن q = جذر 0.16 = 0.4[span_13](start_span)[span_13](end_span)."
+  },
+  {
+    q: "مسألة (6): إذا كان تكرار الجين السائد (P) في عشيرة متزنة هو 0.7، فما هو تكرار الأفراد الخليطة (2pq)؟",
+    opts: ["0.49", "0.09", "0.42", "0.21"],
+    ans: 2,
+    exp: "P=0.7 إذن q=0.3. الأفراد الخليطة = 2 * 0.7 * 0.3 = 0.42[span_14](start_span)[span_14](end_span)."
+  },
+  {
+    q: "العشيرة التي يحدث فيها تزاوج عشوائي مع غياب الطفرات والهجرة تسمى؟",
+    opts: ["عشيرة منعزلة", "عشيرة متزنة وراثياً", "عشيرة متدهورة", "سلالة نقية"],
+    ans: 1,
+    exp: "هذه هي شروط قانون هاردي-واينبرج للاتزان الوراثي[span_15](start_span)[span_15](end_span)."
+  },
+
+  // ===== الجزء الخامس: التباين ودرجة التوريث (56-70) =====
+  // فكرة 4: حساب درجة التوريث بالمعنى العام والخاص (مسألتان)
+  {
+    q: "مسألة (7): إذا كان التباين الوراثي (VG) = 60 والتباين المظهري الكلي (VP) = 100، احسب كفاءة التوريث بالمعنى العام؟",
+    opts: ["40%", "60%", "100%", "0.6%"],
+    ans: 1,
+    exp: "التوريث (H) = VG / VP * 100 = 60 / 100 * 100 = 60%[span_16](start_span)[span_16](end_span)."
+  },
+  {
+    q: "مسألة (8): إذا كان التباين المضيف (VA) = 30 والتباين المظهري الكلي (VP) = 100، احسب التوريث بالمعنى الخاص؟",
+    opts: ["30%", "70%", "130%", "10%"],
+    ans: 0,
+    exp: "التوريث بالمعنى الخاص = VA / VP = 30 / 100 = 30%[span_17](start_span)[span_17](end_span)."
+  },
+  {
+    q: "عندما تتأثر الصفة بشدة بالظروف البيئية، فإن درجة توريثها تكون؟",
+    opts: ["عالية جداً", "منخفضة", "ثابتة", "تساوي صفر دائماً"],
+    ans: 1,
+    exp: "الصفات الكمية تتأثر بالبيئة مما يقلل من كفاءة التوريث[span_18](start_span)[span_18](end_span)."
+  },
+  {
+    q: "التباين الذي يمثل الجزء المسؤول عن التشابه بين الآباء والأبناء هو؟",
+    opts: ["Additive التباين ", "Dominance التباين", "Epistasis التباين ", "Environment التباين "],
+    ans: 0,
+    exp: "التباين المضيف هو الجزء الوحيد الذي يورث بانتظام من الآباء للأبناء[span_19](start_span)[span_19](end_span)."
+  },
+  {
+    q: "ما هي الطريقة المستخدمة لتقدير 'التباين البيئي' (VE) في المجتمعات المتماثلة وراثياً؟",
+    opts: ["متوسط تباينات الأبوين والجيل الأول", "تباين الجيل الثاني", "تباين الهجين الرجعي", "مجموع تباينات السلالات"],
+    ans: 0,
+    exp: "VE = (VP1 + VP2 + VF1) / 3 لأن التباين في هذه الأجيال بيئي فقط[span_20](start_span)[span_20](end_span)."
+  },
+  {
+    q: "السيادة الفائقة (Over-dominance) تعني أن الجيل الأول يكون؟",
+    opts: ["بين الأبوين", "مثل الأب السائد", "يتفوق على كلا الأبوين", "أقل من الأب المتنحي"],
+    ans: 2,
+    exp: "السيادة الفائقة هي أساس قوة الهجين حيث يتفوق الهجين على أفضل الأبوين[span_21](start_span)[span_21](end_span)."
+  },
+  {
+    q: "الصفة التي يتحكم فيها زوج واحد من الجينات وتظهر انعزالات متقطعة هي؟",
+    opts: ["صفة كمية", "صفة بسيطة", "صفة معقدة", "صفة مركب المحصول"],
+    ans: 1,
+    exp: "الصفات الوصفية كالألوان لا تتأثر بالبيئة ويحكمها جين أو اثنان[span_22](start_span)[span_22](end_span)."
+  },
+  {
+    q: "(Pure line) تتميز بأنها؟",
+    opts: ["Heterozygous", "Homozygous", "Cross-Pollinatioun"],
+    ans: 1,
+    exp: "السلالة النقية ناتجة من تلقيح ذاتي مستمر فتصل لحالة الأصالة Homozygous[span_23](start_span)[span_23](end_span)."
+  },
+  {
+    q: "في تحليل التباين (ANOVA)، إذا كان تباين السلالات أكبر من تباين الخطأ المعملي فهذا يعني؟",
+    opts: ["لا يوجد تباين وراثي", "وجود تباين وراثي حقيقي", "البيئة هي المؤثر الوحيد", "فشل التجربة"],
+    ans: 1,
+    exp: "زيادة تباين السلالات عن الخطأ تعني وجود فروق وراثية يمكن الانتخاب بناءً عليها[span_24](start_span)[span_24](end_span)."
+  },
+  {
+    q: "الهدف النهائي لبرامج تربية المحاصيل هو؟",
+    opts: ["زيادة التباين المظهري", "إنتاج أصناف عالية الإنتاج والجودة ومقاومة للأمراض", "تقليل قوة الهجين", "زيادة التدهور الوراثي"],
+    ans: 1,
+    exp: "التربية تهدف لتحسين المحصول والجودة والمقاومة للظروف القاسية[span_25](start_span)[span_25](end_span)."
+  },
+  {
+    q: "التحسين الوراثي المتوقع من الانتخاب (GS) يعتمد بشكل أساسي على؟",
+    opts: ["شدة الانتخاب وكفاءة التوريث", "مساحة الحقل", "كمية التسميد", "نوع المحصول فقط"],
+    ans: 0,
+    exp: "GS = K * σP * H^2 (تعتمد على شدة الانتخاب، الانحراف المظهري، والتوريث)[span_26](start_span)[span_26](end_span)."
+  },
+  {
+    q: "أي من المحاصيل التالية يعتبر 'أحادي المسكن' (Monoecious)؟",
+    opts: ["النخيل", "السبانخ", "الذرة الشامية", "البرسيم الحجازي"],
+    ans: 2,
+    exp: "الذرة الشامية تحمل الأزهار المذكرة (النورة) والمؤنثة (الكوز) على نفس النبات[span_27](start_span)[span_27](end_span)."
+  },
+  {
+    q: "نسبة التوريث 50% تعني أن؟",
+    opts: ["الوراثة والبيئة متساويتان في التأثير", "الوراثة أقوى من البيئة", "البيئة أقوى من الوراثة", "الانتخاب لا يجدي"],
+    ans: 0,
+    exp: "تساوي نسبة التوريث 50% يعني تساوي مساهمة الوراثة والبيئة في إظهار الصفة[span_28](start_span)[span_28](end_span)."
+  },
+  {
+    q: "إجراء التهجين بين أنواع مختلفة يسمى؟",
+    opts: ["تهجين ذاتي", "تهجين داخلي", "تهجين نوعي", "تهجين تبادلي"],
+    ans: 2,
+    exp: "التهجين النوعي هو التزاوج بين أنواع مختلفة بينها تباين وراثي كبير[span_29](start_span)[span_29](end_span)."
+  },
+    // ===== الجزء الخامس: أهداف التربية والخصي (31-40) =====
+  {
+    q: "لماذا يفضل المربي إجراء عملية  (Emasculation) في الصباح الباكر؟",
+    opts: ["لأن المتوك تكون أقل صلابة", "لتجنب انفتاح المتوك وانتشار اللقاح مع ارتفاع الحرارة", "لأن المياسم تكون غير مستعدة", "لأن الحشرات تكون غائبة"],
+    ans: 1,
+    exp: "يجب إجراء الخصي قبل نضج وانفتاح المتوك لضمان عدم حدوث تلقيح ذاتي غير مرغوب[span_1](start_span)[span_1](end_span)."
+  },
+  {
+    q: "استخدام 'الملقاط' في الخصي يعتبر وسيلة:",
+    opts: ["فيزيائية", "ميكانيكية", "كيميائية", "وراثية"],
+    ans: 1,
+    exp: "الخصي بالملقاط هو إزالة يدوية لأعضاء التذكير ويستخدم في المحاصيل ذات الأزهار الكبيرة[span_2](start_span)[span_2](end_span)."
+  },
+  {
+    q: "في البرسيم الحجازي، يُستخدم الكحول الإيثيلي 75% للخصي لأنه:",
+    opts: ["يقتل البويضات فقط", "يقتل حبوب اللقاح دون التأثير على حيوية المبيض", "يزيد من سرعة نمو القلم", "يجذب النحل للتلقيح"],
+    ans: 1,
+    exp: "الكحول بتركيز 75% يعمل كقاتل كيميائي لليقاح (Pollen killer) لفترة زمنية محددة[span_3](start_span)[span_3](end_span)."
+  },
+  {
+    q: "تعتبر 'مقاومة الرقاد' من أهداف التربية المهمة للمحاصيل التي تحصد آلياً لأنها:",
+    opts: ["تزيد من جودة الزيت", "تسهل عمل آلات الحصاد الميكانيكي", "تمنع الإصابة بالفطريات فقط", "تغير لون الحبوب"],
+    ans: 1,
+    exp: "النباتات القائمة (غير المرتكدة) هي الأنسب للحصاد الآلي لتقليل الفاقد[span_4](start_span)[span_4](end_span)."
+  },
+
+  // ===== الجزء السادس: تباين وتوريث ومسائل متقدمة (41-55) =====
+  {
+    q: "مسألة (9): إذا كان تباين الجيل الثاني (VF2) = 150، والتباين البيئي (VE) = 50، احسب كفاءة التوريث بالمعنى العام (H^2)؟",
+    opts: ["33.3%", "66.6%", "100%", "25%"],
+    ans: 1,
+    exp: "التباين الوراثي VG = 150 - 50 = 100  ، 66.6% =  100 x التوريث =(150/100) "
+  },
+  {
+    q: "مسألة (10): إذا كان تباين السلالات في تجربة (MS strains) = 120، وتباين الخطأ (MS error) = 20، وعدد المكررات (r) = 4، احسب التباين الوراثي (VG)؟",
+    opts: ["25", "30", "100", "50"],
+    ans: 0,
+    exp: "قانون VG = (MS strains - MS error) / n      ،      VG = (120 - 20) / 4 = 25[span_6](start_span)[span_6](end_span)."
+  },
+  {
+    q: "ظاهرة  (Male Sterility) تُستخدم في إنتاج الهجن تجارياً لـ:",
+    opts: ["زيادة جودة اللقاح", "إلغاء الحاجة لعملية الخصي اليدوي المكلفة", "منع التلقيح الخلطي", "زيادة طول النبات"],
+    ans: 1,
+    exp: "العقم الذكري يوفر الجهد والمال لأنه يجعل النبات الأنثوي غير قادر على إنتاج لقاح ذاتي[span_7](start_span)[span_7](end_span)."
+  },
+  {
+    q: "في حالة 'السيادة غير التامة'، تكون نسبة الفئات المظهرية في الجيل الثاني هي:",
+    opts: ["3 سائد : 1 متنحي", "1 سائد : 2 خليط : 1 متنحي", "جميعها سائدة", "9 : 3 : 3 : 1"],
+    ans: 1,
+    exp: "في انعدام أو نقص السيادة، يظهر الفرد الخليط بشكل مظهري وسط بين الأبوين[span_8](start_span)[span_8](end_span)."
+  },
+  {
+    q: "مسألة (11): إذا كان متوسط إنتاج الصنف التجاري (C.V) = 200 كجم، ومحصول الهجين الفردي (F1) = 250 كجم، احسب قوة الهجين بالنسبة للصنف التجاري؟",
+    opts: ["20%", "25%", "50%", "10%"],
+    ans: 1,
+    exp: "قوة الهجين (C.V) = (250 - 200) / 200 * 100 = 25%[span_9](start_span)[span_9](end_span)."
+  },
+
+  // ===== الجزء السابع: مفاهيم عامة وصفات كمية (56-70) =====
+  {
+    q: "أي الصفات التالية تُعتبر 'صفة كمية' (Quantitative)؟",
+    opts: ["لون زهرة البسلة", "شكل البذور (أملس/مجعد)", "محصول الحبوب في الفدان", "وجود أو غياب الأشواك"],
+    ans: 2,
+    exp: "المحصول صفة معقدة يتحكم فيها العديد من الجينات وتتأثر بشدة بالبيئة[span_10](start_span)[span_10](end_span)."
+  },
+  {
+    q: "عندما تساهم البيئة والوراثة بالتساوي في ظهور الصفة، فإن نسبة التوريث تكون:",
+    opts: ["0.2", "0.5", "0.8", "1.0"],
+    ans: 1,
+    exp: "نسبة 50% أو 0.5 تعني تساوي التباين الوراثي مع التباين البيئي[span_11](start_span)[span_11](end_span)."
+  },
+  {
+    q: "ما هو تأثير 'التربية الداخلية' (Inbreeding) المستمرة على السلالات؟",
+    opts: ["زيادة التباين الوراثي", "زيادة نسبة الأفراد الأصيلة", "تحسين النمو الخضري", "زيادة قوة الهجين"],
+    ans: 1,
+    exp: "التربية الداخلية تؤدي لزيادة الأصالة الوراثية وتثبيت الصفات (سواء جيدة أو سيئة)[span_12](start_span)[span_12](end_span)."
+  },
+  {
+    q: "في قانون التنبؤ، إذا كان عدد السلالات (n) هو 5، فكم عدد الهجن الفردية الممكن إنتاجها؟",
+    opts: ["5", "10", "15", "20"],
+    ans: 1,
+    exp: "عدد الهجن الفردية = n(n-1)/2 = 5(4)/2 = 10[span_13](start_span)[span_13](end_span)."
+  },
+  {
+    q: "التباين (Epistasis) ينتج من:",
+    opts: ["تفاعل أليلات نفس الموقع", "تفاعل جينات في مواقع وراثية مختلفة", "تأثير الحرارة فقط", "طفرة وراثية"],
+    ans: 1,
+    exp: "التفوق هو علاقة تآثر بين جينات في مواقع مختلفة تؤثر على نفس الصفة[span_14](start_span)[span_14](end_span)."
+  },
+  {
+    q: "يُعرف 'الجيل الثاني' (F2) بأنه النسل الناتج من:",
+    opts: ["تهجين الأبوين", "التلقيح الذاتي لأفراد الجيل الأول", "التهجين الرجعي", "زراعة السلالة النقية"],
+    ans: 1,
+    exp: "الجيل الثاني ينتج من انعزال جينات الجيل الأول (F1) عند تلقيحه ذاتياً[span_15](start_span)[span_15](end_span)."
+  },
+  {
+    q: "مسألة (12): تكرار الجين المتنحي (q) في عشيرة متزنة هو 0.2، فما هو تكرار الأفراد السائدة الأصيلة (P^2)؟",
+    opts: ["0.04", "0.32", "0.64", "0.8"],
+    ans: 2,
+    exp: "p = 1 - 0.2 = 0.8. إذن P^2 = 0.8 * 0.8 = 0.64[span_16](start_span)[span_16](end_span)."
+  },
+  {
+    q: "أي من المحاصيل التالية يتم تلقيحه بواسطة الحشرات داخل أقفاص خاصة لضمان التهجين؟",
+    opts: ["القمح", "البرسيم", "الأرز", "الشعير"],
+    ans: 1,
+    exp: "البرسيم يحتاج للحشرات (مثل النحل) لإحداث التلقيح، لذا تستخدم الأقفاص في برامج التربية[span_17](start_span)[span_17](end_span)."
+  },
+  {
+    q: "الفرق الرئيسي بين 'السلالة النقية' و'الهجين الفردي' هو أن الهجين:",
+    opts: ["أصيل وراثياً (Homozygous)", "خليط وراثياً (Heterozygous) ومتجانس مظهرياً", "غير متجانس مظهرياً", "ضعيف النمو"],
+    ans: 1,
+    exp: "الهجين الفردي ينتج من سلالتين نقيتين فيكون خليطاً وراثياً لكن كل نباتاته تشبه بعضها[span_18](start_span)[span_18](end_span)."
+  },
+  {
+    q: "ماذا يمثل الرمز (ΔG) أو (GS) في علم التربية؟",
+    opts: ["التباين البيئي", "التحسين الوراثي المتوقع من الانتخاب", "قوة الهجين", "نسبة العقم"],
+    ans: 1,
+    exp: "التحسين الوراثي هو الفرق بين متوسط الأفراد المنتخبة ومتوسط العشيرة الأصلية[span_19](start_span)[span_19](end_span)."
+  },
+  {
+    q: "إذا كانت قيمة 'درجة السيادة' أكبر من 1، فهذا يشير إلى:",
+    opts: ["سيادة تامة", "سيادة غير تامة", "سيادة فائقة", "انعدام سيادة"],
+    ans: 2,
+    exp: "عندما يتفوق الخليط على الأب السائد، تكون القيمة أكبر من واحد صحيح[span_20](start_span)[span_20](end_span)."
+  },
+    // ===== الجزء الثامن: السلالات والوراثة الخلوية (56-65) =====
+  {
+    q: "ما هو الفرق الجوهري بين السلالة الناتجة من التلقيح الذاتي (Pure line) والسلالة المرباة داخلياً (Inbred line)؟",
+    opts: ["الأولى في محاصيل ذاتية التلقيح والثانية في خلطية التلقيح", "الأولى دائماً ضعيفة والتحانية قوية", "لا يوجد فرق بينهما", "الأولى ناتجة من تهجين صنفين"],
+    ans: 0,
+    exp: "السلالة النقية (Pure line) طبيعية في المحاصيل الذاتية، أما (Inbred line) فهي ناتجة عن إجبار النباتات الخلطية على التلقيح الذاتي صناعياً[span_1](start_span)[span_1](end_span)."
+  },
+  {
+    q: "نباتات السلالة النقية تكون متجانسة وراثياً (Homogeneous) وأصيلة (Homozygous) بنسبة:",
+    opts: ["50%", "75%", "100%", "25%"],
+    ans: 2,
+    exp: "السلالة النقية تصل لحالة الأصالة الكاملة بنسبة 100% بعد توالي أجيال التلقيح الذاتي[span_2](start_span)[span_2](end_span)."
+  },
+  {
+    q: "أي المصطلحين يعبر عن فرد 'غير أصيل وراثياً' لكنه قد يكون متجانساً في الشكل الظاهري؟",
+    opts: ["Homozygous", "Heterozygous", "Pure line", "Inbred line"],
+    ans: 1,
+    exp: "الفرد الخليط (Heterozygous) يحتوي على أليلات مختلفة للجين الواحد[span_3](start_span)[span_3](end_span)."
+  },
+  {
+    q: "تعتمد الوراثة السيتوبلازمية (Cytoplasmic inheritance) على الجينات الموجودة في:",
+    opts: ["النواة فقط", "السيتوبلازم", "الريبوسومات", "جدار الخلية"],
+    ans: 1,
+    exp: "العوامل السيتوبلازمية تورث غالباً عن طريق الأم وتؤثر في بعض الصفات الوراثية[span_4](start_span)[span_4](end_span)."
+  },
+  {
+    q: "ما هي الظاهرة التي يظهر فيها الجيل الأول بقيمة تتوسط الأبوين تماماً؟",
+    opts: ["سيادة تامة", "سيادة فائقة", "انعدام سيادة", "سيادة مشتركة"],
+    ans: 2,
+    exp: "في انعدام السيادة لا يسود جين على الآخر ويظهر تأثيرهما معاً بشكل وسطي[span_5](start_span)[span_5](end_span)."
+  },
+  {
+    q: "مسألة (13): إذا كانت قيمة التباين المظهرى (VP) لصفة ما هي 200، والتباين الوراثي (VG) هو 120، فكم يكون التباين البيئي (VE)؟",
+    opts: ["320", "80", "1.6", "0.6"],
+    ans: 1,
+    exp: "التباين المظهري = الوراثي + البيئي، إذن البيئي = 200 - 120 = 80[span_6](start_span)[span_6](end_span)."
+  },
+
+  // ===== الجزء التاسع: تطبيقات عملية ومراجعة نهائية (66-70) =====
+  {
+    q: "لماذا يعتبر 'محصول الحبوب' صفة صعبة في التربية مقارنة بـ 'لون الزهرة'؟",
+    opts: ["لأنه صفة بسيطة", "لأنه صفة كمية", "لأنه لا يورث", "لأنه ثابت وراثياً"],
+    ans: 1,
+    exp: "الصفات الكمية مثل المحصول لها تباين مستمر وتتأثر بالعوامل البيئية مما يجعل انتخابها أصعب[span_7](start_span)[span_7](end_span)."
+  },
+  {
+    q: "(Temporal Isolation) يعني زراعة الأصناف في:",
+    opts: ["أماكن متباعدة", "مواعيد زراعة مختلفة لضمان عدم تداخل ميعاد التزهير", "بيئات مختلفة (صوبة/حقل)", "سنوات مختلفة"],
+    ans: 1,
+    exp: "العزل الزماني يهدف لمنع التلقيح الخلطي العشوائي عن طريق اختلاف وقت نضج اللقاح والمياسم[span_8](start_span)[span_8](end_span)."
+  },
+  {
+    q: "مسألة (14): في هجين فردي ناتج من (AA x aa)، ما هي نسبة الأفراد التي تحمل التركيب (Aa) في الجيل الأول؟",
+    opts: ["25%", "50%", "100%", "0%"],
+    ans: 2,
+    exp: "الجيل الأول الناتج من أبوين أصيلين مختلفين يكون كله خليط (Aa) بنسبة 100%[span_9](start_span)[span_9](end_span)."
+  },
+  {
+    q: "عند حساب قوة الهجين، إذا كانت القيمة الناتجة 'سالبة'، فهذا يعني أن الهجين:",
+    opts: ["أفضل من الأبوين", "أقل إنتاجاً من متوسط الأبوين", "مساوي للأبوين", "مقاوم للأمراض"],
+    ans: 1,
+    exp: "القيمة السالبة تعني نقص في الصفة مقارنة بالمتوسط، وهذا قد يحدث في بعض الحالات[span_10](start_span)[span_10](end_span)."
+  },
+  {
+    q: "أي الأجزاء الزهرية التالية هو المسؤول عن جذب الحشرات لعملية التلقيح؟",
+    opts: ["الكأس", "التويج", "الطلع", "المتاع"],
+    ans: 1,
+    exp: "البتلات الملونة وظيفتها الأساسية هي جذب الملقحات الحشرية[span_11](start_span)[span_11](end_span)."
+  },
+    // ===== الجزء العاشر: أهداف التربية المتقدمة والمراجعة (62-70) =====
+  {
+    q: "تعتبر صفة 'التبكير في النضج' هدفاً استراتيجياً للمربي لأنها تساعد على:",
+    opts: ["زيادة حجم الثمار فقط", "الهروب من الإصابات الحشرية المتأخرة وتوفير مياه الري", "تغيير لون المحصول", "تقليل جودة البذور"],
+    ans: 1,
+    exp: "التبكير يسمح للمحصول بإتمام دورة حياته قبل ذروة نشاط بعض الآفات أو دخول موجات الحرارة القاسية[span_1](start_span)[span_1](end_span)."
+  },
+  {
+    q: "الفرق بين 'العزل المكاني' و'العزل الزماني' هو أن الأول يعتمد على المسافة بينما الثاني يعتمد على:",
+    opts: ["نوع السماد", "ميعاد الزراعة والتزهير", "كمية الري", "طريقة الحصاد"],
+    ans: 1,
+    exp: "العزل الزماني يهدف لتجنب تداخل فترات التزهير بين الأصناف المختلفة[span_2](start_span)[span_2](end_span)."
+  },
+  {
+    q: "في المحاصيل خلطية التلقيح، يؤدي (Mass Selection) إلى:",
+    opts: ["زيادة التدهور الوراثي", "تحسين التكرار الجيني للصفات المرغوبة في العشيرة", "إنتاج سلالات نقية 100%", "تثبيت الصفات المتنحية فقط"],
+    ans: 1,
+    exp: "الانتخاب يهدف لرفع نسبة الجينات الجيدة داخل المجتمع النباتي[span_3](start_span)[span_3](end_span)."
+  },
+  {
+    q: "المصطلح (Heterosis) يُستخدم للتعبير عن:",
+    opts: ["النقص في النمو نتيجة التربية الداخلية", "تفوق أفراد الجيل الأول على متوسط الأبوين", "ثبات الصفات الوراثية عبر الأجيال", "العقم الذكري"],
+    ans: 1,
+    exp: "قوة الهجين (Heterosis) هي زيادة الحيوية والإنتاجية في الجيل الأول[span_4](start_span)[span_4](end_span)."
+  },
+  {
+    q: "مسألة (15): إذا كان تكرار الاليل السائد (P) هو 0.6، فما هو تكرار الحليل المتنحي (q) في حالة الاتزان؟",
+    opts: ["0.4", "0.36", "0.16", "0.6"],
+    ans: 0,
+    exp: "بما أن P + q = 1، فإن q = 1 - 0.6 = 0.4[span_5](start_span)[span_5](end_span)."
+  },
+  {
+    q: "ما هو الهدف من 'التهجين الرجعي' (Backcross)؟",
+    opts: ["إنتاج هجين زوجي", "نقل صفة محددة من فرد متبرع إلى صنف ممتاز", "زيادة التباين البيئي", "الحصول على بذور تجارية فقط"],
+    ans: 1,
+    exp: "التهجين الرجعي يهدف لاستعادة صفات الأب المتكرر مع إضافة صفة جديدة[span_6](start_span)[span_6](end_span)."
+  },
+  {
+    q: "يُقصد بـ  (Self-compatibility) قدرة النبات على:",
+    opts: ["استقبال حبوب لقاح من نبات آخر", " استقبال حبوب لقاح من نفس النبات", "جذب الحشرات", "مقاومة الأمراض الفيروسية"],
+    ans: 1,
+    exp: "التوافق الذاتي يعني نجاح عملية الإخصاب بلقاح نفس الفرد[span_7](start_span)[span_7](end_span)."
+  },
+  {
+    q: "أي العوامل التالية لا يؤثر على اتزان العشيرة الوراثي وفقاً لقانون هاردي واينبرج؟",
+    opts: ["الهجرة", "الطفرات", "نوع التربة", "الانتخاب"],
+    ans: 2,
+    exp: "نوع التربة عامل بيئي لا يغير التكرار الجيني للعشيرة بشكل مباشر مثل الطفرات أو الهجرة[span_8](start_span)[span_8](end_span)."
+  },
+  {
+    q: "الصفات التي تظهر توزيعاً طبيعياً (Natural Distribution) في العشائر هي غالباً:",
+    opts: ["الصفات الوصفية", "الصفات الكمية", "الصفات المرتبطة بالجنس", "الصفات الطافرة"],
+    ans: 1,
+    exp: "الصفات الكمية (مثل المحصول) تظهر تبايناً مستمراً يأخذ شكل المنحنى الجرسي[span_9](start_span)[span_9](end_span)."
+  }
+];
+
+
+  
+
+// ================================================
+// STATE
+// ================================================
+let currentPage = 0;
+let answers = new Array(70).fill(null);
+let studentName = '';
+let studentPhone = '';
+const QUESTIONS_PER_PAGE = 10;
+const TOTAL_PAGES = 7;
+
+// ================================================
+// BACK BUTTON (Mobile) — منع الخروج من الامتحان
+// ================================================
+function setupBackButton() {
+  history.pushState({ page: 'exam' }, '');
+  window.addEventListener('popstate', function() {
+    const examActive = document.getElementById('screen-exam').classList.contains('active');
+    const resultActive = document.getElementById('screen-result').classList.contains('active');
+    if (examActive) {
+      if (currentPage > 0) {
+        currentPage--;
+        renderPage();
+      }
+      history.pushState({ page: 'exam' }, '');
+    } else if (resultActive) {
+      history.pushState({ page: 'exam' }, '');
+    }
+  });
+}
+
+// ================================================
+// START
+// ================================================
+function startExam() {
+  const name = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  if (!name || !phone) {
+    alert('⚠️ من فضلك أدخل اسمك ورقم هاتفك');
+    return;
+  }
+  if (!/^\d{10,11}$/.test(phone.replace(/\s/g,''))) {
+    alert('⚠️ رقم الهاتف غير صحيح، أدخل رقماً مكوناً من 10 أو 11 رقم');
+    return;
+  }
+  studentName = name;
+  studentPhone = phone;
+
+  const now = new Date();
+  const loginTime = now.toLocaleString('ar-EG');
+
+  // Send to Web3Forms
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      access_key: 'abe98334-05c2-4a23-9f40-bf8f1781559e',
+      subject: '🎓 طالب جديد دخل الامتحان',
+      name: studentName,
+      phone: studentPhone,
+      login_time: loginTime,
+      message: `الاسم: ${studentName}\nالهاتف: ${studentPhone}\nوقت الدخول: ${loginTime}`
+    })
+  }).catch(() => {});
+
+  currentPage = 0;
+  answers = new Array(70).fill(null);
+  showScreen('screen-exam');
+  setupBackButton();
+  document.getElementById('progress-bar-wrap').style.display = 'block';
+  document.getElementById('header-badge').textContent = studentName;
+  renderPage();
+}
+
+// ================================================
+// RENDER PAGE
+// ================================================
+function renderPage() {
+  const start = currentPage * QUESTIONS_PER_PAGE;
+  const end = Math.min(start + QUESTIONS_PER_PAGE, 70);
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  document.getElementById('warning-box').style.display = 'none';
+
+  for (let i = start; i < end; i++) {
+    const q = questions[i];
+    const answered = answers[i] !== null;
+    const card = document.createElement('div');
+    card.className = 'q-card' + (answered ? ' answered' : '');
+    card.id = 'q-card-' + i;
+
+    let optionsHTML = '';
+    const letters = ['أ', 'ب', 'ج', 'د'];
+    q.opts.forEach((opt, j) => {
+      const isSelected = answers[i] === j;
+      optionsHTML += `
+        <label class="option-label ${isSelected ? 'selected' : ''}" onclick="selectAnswer(${i}, ${j}, this)">
+          <input type="radio" name="q${i}" value="${j}" ${isSelected ? 'checked' : ''}>
+          <span class="option-dot"></span>
+          <span class="option-letter">${letters[j]}</span>
+          <span>${opt}</span>
+        </label>`;
+    });
+
+    card.innerHTML = `
+      <div class="q-num">${i + 1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options-list">${optionsHTML}</div>`;
+    container.appendChild(card);
+  }
+
+  // Update UI
+  updateProgress();
+  document.getElementById('page-indicator').textContent = `الصفحة ${currentPage + 1} من ${TOTAL_PAGES}`;
+
+  const prevBtn = document.getElementById('btn-prev');
+  const nextBtn = document.getElementById('btn-next');
+  const finishBtn = document.getElementById('btn-finish');
+
+  prevBtn.style.display = currentPage > 0 ? 'block' : 'none';
+
+  if (currentPage === TOTAL_PAGES - 1) {
+    nextBtn.style.display = 'none';
+    finishBtn.style.display = 'block';
+  } else {
+    nextBtn.style.display = 'block';
+    finishBtn.style.display = 'none';
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectAnswer(qIndex, optIndex, labelEl) {
+  answers[qIndex] = optIndex;
+  // Update visual
+  const card = document.getElementById('q-card-' + qIndex);
+  card.classList.add('answered');
+  card.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+  labelEl.classList.add('selected');
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = answers.filter(a => a !== null).length;
+  const pct = (answered / 70) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('answered-count').textContent = `أجبت على ${answered} من 70`;
+}
+
+function nextPage() {
+  const start = currentPage * QUESTIONS_PER_PAGE;
+  const end = Math.min(start + QUESTIONS_PER_PAGE, 70);
+  const unanswered = [];
+  for (let i = start; i < end; i++) {
+    if (answers[i] === null) unanswered.push(i + 1);
+  }
+  if (unanswered.length > 0) {
+    const wb = document.getElementById('warning-box');
+    wb.style.display = 'block';
+    wb.innerHTML = `⚠️ لم تجب على ${unanswered.length} سؤال في هذه الصفحة: <strong>${unanswered.join(' - ')}</strong><br>يمكنك الاستمرار أو العودة للإجابة عليها.`;
+    setTimeout(() => {
+      currentPage++;
+      renderPage();
+    }, 1800);
+  } else {
+    currentPage++;
+    renderPage();
+  }
+}
+
+function prevPage() {
+  currentPage--;
+  renderPage();
+}
+
+// ================================================
+// FINISH
+// ================================================
+function finishExam() {
+  const unansweredAll = answers.map((a,i) => a===null ? i+1 : null).filter(Boolean);
+  if (unansweredAll.length > 0) {
+    const wb = document.getElementById('warning-box');
+    wb.style.display = 'block';
+    wb.innerHTML = `⚠️ لديك <strong>${unansweredAll.length}</strong> سؤال لم تجب عليه. هل تريد الانهاء؟<br>
+      <div class="unanswered-dots" style="margin-top:10px;">
+        ${unansweredAll.map(n => `<span class="q-dot empty" onclick="goToQuestion(${n})">${n}</span>`).join('')}
+      </div>
+      <br>
+      <button class="btn btn-gold btn-sm" onclick="confirmFinish()" style="margin-top:8px;">✔ إنهاء الامتحان على أي حال</button>`;
+    return;
+  }
+  confirmFinish();
+}
+
+function goToQuestion(qNum) {
+  currentPage = Math.floor((qNum - 1) / QUESTIONS_PER_PAGE);
+  renderPage();
+}
+
+function confirmFinish() {
+  showResult();
+}
+
+// ================================================
+// RESULT
+// ================================================
+function showResult() {
+  let correct = 0, wrong = 0, skipped = 0;
+  answers.forEach((a, i) => {
+    if (a === null) skipped++;
+    else if (a === questions[i].ans) correct++;
+    else wrong++;
+  });
+
+  const pct = Math.round((correct / 70) * 100);
+
+  let emoji = '😞', grade = '', color = '#e74c3c';
+  if (pct >= 85)      { emoji='🏆'; grade='ممتاز'; color='#27ae60'; }
+  else if (pct >= 75) { emoji='🌟'; grade='جيد جداً'; color='#2e86c1'; }
+  else if (pct >= 65) { emoji='👍'; grade='جيد'; color='#f39c12'; }
+  else if (pct >= 50) { emoji='📚'; grade='مقبول'; color='#e67e22'; }
+  else                 { emoji='😞'; grade='راسب'; color='#e74c3c'; }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-score-text').innerHTML = `<span>${correct}</span> / 70`;
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = wrong;
+  document.getElementById('stat-skipped').textContent = skipped;
+
+  const badge = document.getElementById('result-grade-badge');
+  badge.textContent = `${grade} · ${pct}%`;
+  badge.style.background = color + '22';
+  badge.style.color = color;
+  badge.style.border = `1px solid ${color}44`;
+
+  // Send result to Formspree
+  // Send result to Web3Forms
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      access_key: 'abe98334-05c2-4a23-9f40-bf8f1781559e',
+      subject: `📊 نتيجة امتحان - ${studentName}`,
+      name: studentName,
+      phone: studentPhone,
+      message: `الاسم: ${studentName}\nالهاتف: ${studentPhone}\nالدرجة: ${correct}/70\nالنسبة: ${pct}%\nالتقدير: ${grade}\nصح: ${correct} | غلط: ${wrong} | لم يُجب: ${skipped}`
+    })
+  }).catch(() => {});
+
+  // Build review
+  buildReview();
+  showScreen('screen-result');
+}
+
+function buildReview() {
+  const container = document.getElementById('review-container');
+  container.innerHTML = '';
+  const letters = ['أ', 'ب', 'ج', 'د'];
+
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const correct = q.ans;
+    let status, statusIcon, statusClass;
+
+    if (userAns === null) {
+      status = 'لم يُجب'; statusIcon = '—'; statusClass = 'skipped';
+    } else if (userAns === correct) {
+      status = 'صحيحة ✓'; statusIcon = '✓'; statusClass = 'correct';
+    } else {
+      status = 'خاطئة ✗'; statusIcon = '✗'; statusClass = 'wrong';
+    }
+
+    let answersHTML = '';
+    if (userAns !== null && userAns !== correct) {
+      answersHTML += `<div class="review-answer-item wrong-answer">✗ إجابتك: ${letters[userAns]}) ${q.opts[userAns]}</div>`;
+    }
+    answersHTML += `<div class="review-answer-item correct-answer">✓ الإجابة الصحيحة: ${letters[correct]}) ${q.opts[correct]}</div>`;
+    if (userAns === null) {
+      answersHTML = `<div class="review-answer-item skipped-answer">— لم تُجب على هذا السؤال</div>` + answersHTML;
+    }
+
+    const card = document.createElement('div');
+    card.className = 'review-card';
+    card.innerHTML = `
+      <div class="review-card-header">
+        <div class="review-status-icon ${statusClass}">${statusIcon}</div>
+        <div class="review-q-num">سؤال ${i+1} · ${status}</div>
+      </div>
+      <div class="review-card-body">
+        <div class="review-q-text">${q.q}</div>
+        <div class="review-answers">${answersHTML}</div>
+        <div class="review-explanation"><strong>📖 الشرح:</strong> ${q.exp}</div>
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function retakeExam() {
+  answers = new Array(70).fill(null);
+  currentPage = 0;
+  showScreen('screen-login');
+  document.getElementById('progress-bar').style.width = '0%';
+  document.getElementById('progress-bar-wrap').style.display = 'none';
+  document.getElementById('header-badge').textContent = 'تسجيل الدخول';
+  document.getElementById('inp-name').value = '';
+  document.getElementById('inp-phone').value = '';
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
